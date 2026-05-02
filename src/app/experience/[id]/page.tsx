@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Star, Users, BadgeCheck, Share2, Heart, Copy, Loader2, Sparkles, Image as ImageIcon, RefreshCw, Check } from 'lucide-react';
 import { useRouter, useParams } from 'next/navigation';
-import { experienceCards, trendItems, difficultyLabels } from '@/data/mockData';
+import { experienceCards, trendItems, difficultyLabels, ExperienceCard } from '@/data/mockData';
 
 const mockResponses = [
   '# 초보자를 위한 주식 투자 완벽 가이드\n\n주식 투자를 처음 시작하시나요? 걱정하지 마세요.\n\n## 1. 기본 개념 이해하기\n\n주식이란 기업의 소유권 일부를 나타내는 증서입니다. 주식을 구매하면 해당 기업의 주주가 됩니다.\n\n## 2. 투자 시작하기\n\n- 증권 계좌 개설\n- 투자 금액 설정\n- 분산 투자 원칙\n\n## 3. 주의사항\n\n- 여유 자금으로 투자하세요\n- 장기 투자 관점을 유지하세요',
@@ -25,15 +25,15 @@ export default function ExperienceDetailPage() {
   const isTrendExperience = id?.startsWith('trend-');
   const actualId = isTrendExperience ? id.replace('trend-', '') : id;
   
-  const card = isTrendExperience 
-    ? (() => {
+  const card: ExperienceCard | null | undefined = isTrendExperience
+    ? ((): ExperienceCard | null => {
         const trend = trendItems.find(t => t.id === actualId);
         if (!trend) return null;
         return {
           id: id,
           title: trend.titleKo,
           description: trend.description,
-          type: 'text-to-text' as const,
+          type: 'text-to-text',
           category: trend.category,
           difficulty: trend.difficulty,
           creator: { name: 'AI Trend', initials: 'AT', verified: true },
