@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+:root {
+  --toss-bg: #f5f7fa;
+  --toss-card: #ffffff;
+  --toss-primary: #3182f6;
+  --toss-primary-soft: #e5f0ff;
+  --toss-text: #0f172a;
+  --toss-text-secondary: #64748b;
+  --toss-text-tertiary: #94a3b8;
+  --toss-border: #e2e8f0;
+  --toss-divider: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--toss-bg);
+  color: var(--toss-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+/* Card */
+.card {
+  background: var(--toss-card);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--toss-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.btn-soft {
+  background: var(--toss-primary-soft);
+  color: var(--toss-primary);
+}
+
+.btn-soft:hover {
+  background: #d4e6ff;
+}
+
+/* Input */
+.input {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  border: 1px solid var(--toss-border);
+  border-radius: 12px;
+  background: white;
+  color: var(--toss-text);
+  transition: all 0.15s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--toss-primary);
+  box-shadow: 0 0 0 3px var(--toss-primary-soft);
+}
+
+.input::placeholder {
+  color: var(--toss-text-tertiary);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.badge-primary {
+  background: var(--toss-primary-soft);
+  color: var(--toss-primary);
+}
+
+.badge-new {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.badge-level {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* Avatar */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--toss-primary);
+  color: white;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+/* Progress */
+.progress-bar {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--toss-primary);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* Icon Box */
+.icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--toss-primary-soft);
+  color: var(--toss-primary);
+  border-radius: 12px;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--toss-text);
+}
+
+.section-subtitle {
+  font-size: 13px;
+  color: var(--toss-text-secondary);
+}
+
+/* List Item */
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--toss-card);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  transition: all 0.15s ease;
+}
+
+.list-item:hover {
+  background: #fafbfc;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Utilities */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.text-primary { color: var(--toss-primary); }
+.text-secondary { color: var(--toss-text-secondary); }
+.text-tertiary { color: var(--toss-text-tertiary); }
+.bg-toss { background: var(--toss-bg); }
+.bg-card { background: var(--toss-card); }
+.bg-primary-soft { background: var(--toss-primary-soft); }
